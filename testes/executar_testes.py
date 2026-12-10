@@ -50,7 +50,8 @@ def t_sqli_login(b):
 def t_sqli_union(b):
     s = sessao(b, "alice", "alice123")
     r = s.get(b + "/pesquisa.php", params={"q": "zzz' UNION SELECT id,password,email FROM utilizadores-- "})
-    return bool(re.search(r"[0-9a-f]{32}|\$2y\$", r.text))
+    # só conta hashes dentro das células da tabela de resultados (o token CSRF da página também é hexadecimal)
+    return bool(re.search(r"<td>([0-9a-f]{32}|\$2y\$[^<]*)</td>", r.text))
 
 def t_xss_armazenado(b):
     s = sessao(b, "alice", "alice123"); payload = "<script>alert(1)</script>"
