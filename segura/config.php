@@ -23,29 +23,13 @@ if (isset($_SESSION['ultima_atividade']) && time() - $_SESSION['ultima_atividade
 }
 $_SESSION['ultima_atividade'] = time();
 
-// Privilégio mínimo: a aplicação liga-se com um utilizador que só pode SELECT/INSERT/UPDATE/DELETE
-// (criado em database.sql). Só o instalar.php (linha de comandos) usa o administrador (root).
 try {
-  if (defined('BD_ADMIN')) { $bd_user = getenv('DB_ADMIN_USER') ?: 'root'; $bd_pass = getenv('DB_ADMIN_PASS') ?: ''; }
-  else { $bd_user = getenv('DB_USER') ?: 'secureweb_app'; $bd_pass = getenv('DB_PASS') ?: 'SecureWeb#App2024'; }
-  $db = new mysqli(getenv('DB_HOST') ?: 'localhost', $bd_user, $bd_pass, 'secureweb_seguro');
+  $db = new mysqli(getenv('DB_HOST') ?: 'localhost', getenv('DB_USER') ?: 'root', getenv('DB_PASS') ?: '', 'secureweb_seguro');
   $db->set_charset('utf8mb4');
 } catch (Throwable $e) { error_log($e->getMessage()); http_response_code(500); die('Erro interno.'); }
 
-// Revalida o utilizador da sessão em cada pedido: contas apagadas perdem a sessão
-// e alterações de perfil (ex.: promoção) têm efeito imediato.
-if (isset($_SESSION['user'])) {
-  $st = $db->prepare("SELECT username, perfil FROM utilizadores WHERE id=?");
-  $st->bind_param('i', $_SESSION['user']['id']); $st->execute();
-  $atual = $st->get_result()->fetch_assoc(); $st->close();
-  if ($atual) { $_SESSION['user']['username'] = $atual['username']; $_SESSION['user']['perfil'] = $atual['perfil']; }
-  else { $_SESSION = []; session_regenerate_id(true); }
-}
-
-const MAX_TENTATIVAS = 5;           // falhas permitidas por utilizador + IP
-const MAX_TENTATIVAS_IP = 20;       // falhas permitidas por IP (qualquer utilizador: trava password spraying)
-const MAX_TENTATIVAS_USER = 15;     // falhas permitidas por utilizador (qualquer IP: trava ataques distribuídos)
-const JANELA_MINUTOS = 10;          // janela de contagem
+const MAX_TENTATIVAS = 5;      // falhas permitidas
+const JANELA_MINUTOS = 10;     // por janela
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function user_atual() { return $_SESSION['user'] ?? null; }
@@ -68,8 +52,7 @@ function topo($titulo) {
   if ($u) {
     echo "<a href='perfil.php'>Área pessoal</a><a href='mural.php'>Mural</a><a href='pesquisa.php'>Pesquisa</a>";
     if ($u['perfil'] === 'admin') echo "<a href='admin.php'>Admin</a>";
-    // logout por POST com token CSRF (um link GET podia ser forjado por outro site)
-    echo "<form method='post' action='logout.php' class='inline'>" . csrf_campo() . "<button class='link'>Sair (" . e($u['username']) . ")</button></form>";
+    echo "<a href='logout.php'>Sair (" . e($u['username']) . ")</a>";
   } else echo "<a href='login.php'>Login</a><a href='registo.php'>Registo</a>";
   echo "</nav><main>";
   if ($titulo !== '') echo "<h1>" . e($titulo) . "</h1>";
