@@ -13,8 +13,5 @@ T10  Palavras-passe com hash fraco (MD5 sem salt)               VULNERÁVEL   PR
 T11  Cookie de sessão sem HttpOnly/SameSite                     VULNERÁVEL   PROTEGIDO 
 T12  Session fixation                                           VULNERÁVEL   PROTEGIDO 
 T13  Força bruta no login (sem limitação)                       VULNERÁVEL   PROTEGIDO 
-T14  Sessão continua válida após a conta ser apagada            VULNERÁVEL   PROTEGIDO 
-T15  Password spraying (muitas contas, mesmo IP)                VULNERÁVEL   PROTEGIDO 
-T16  Script de instalação executável pela web                   VULNERÁVEL   PROTEGIDO 
 
 Resultado esperado (todas exploráveis na vulnerável, nenhuma na segura): OK
