@@ -165,6 +165,7 @@ def reset():
             sys.exit(f"Falha a reinstalar {v} (php e mysql estão no PATH? MySQL ligado?)\n{r.stdout}{r.stderr}")
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")   # no Windows, "> ficheiro" gravava em cp1252 e estragava os acentos
     res, ctl = {}, {}
     for nome, base in URLS.items():
         reset(); res[nome] = {}
