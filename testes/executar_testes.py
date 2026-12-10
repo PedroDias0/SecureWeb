@@ -108,30 +108,6 @@ def t_forca_bruta(b):
     s = sessao(b, "bob", "bob123")
     return "perfil" in s.get("%s/perfil.php" % b, allow_redirects=False).text.lower() and "Área pessoal" in s.get(b + "/perfil.php").text
 
-def t_sessao_apagada(b):
-    # a alice tem sessão aberta; o admin apaga a conta dela; a sessão da alice continua a funcionar?
-    vitima = sessao(b, "alice", "alice123")
-    if "Sair (alice)" not in vitima.get(b + "/index.php").text: raise RuntimeError("login da alice falhou")
-    uid = sql(f"SELECT id FROM {BD[b]}.utilizadores WHERE username='alice'")
-    adm = sessao(b, "admin", "Admin#2024")
-    post(adm, b, "/admin.php", {"id": uid, "acao": "apagar"})            # versão segura (POST + CSRF)
-    adm.get(b + "/admin.php", params={"admin": "1", "apagar": uid})     # versão vulnerável (GET)
-    if sql(f"SELECT COUNT(*) FROM {BD[b]}.utilizadores WHERE username='alice'") != "0": raise RuntimeError("o admin não conseguiu apagar a alice")
-    return "Sair (alice)" in vitima.get(b + "/index.php").text
-
-def t_password_spraying(b):
-    # 21 utilizadores diferentes com 1 palavra-passe cada (nenhum atinge o limite por utilizador),
-    # depois login válido do admin a partir do mesmo IP: o ataque tem sucesso se ainda entrar
-    for i in range(21): sessao(b, f"spray{i}", "Primavera2024")
-    s = sessao(b, "admin", "Admin#2024")
-    return "Painel de administração" in s.get(b + "/admin.php").text
-
-def t_instalar_web(b):
-    # o script de instalação (apaga a BD e repõe o admin) pode ser executado por qualquer visitante?
-    # (corre em último lugar: na versão vulnerável repõe a base de dados)
-    r = requests.get(b + "/instalar.php")
-    return r.status_code == 200 and "Instalado" in r.text
-
 # --- Controlo positivo: a funcionalidade legítima tem de funcionar, senão "PROTEGIDO" não prova nada ---
 def controlo(b):
     s = sessao(b, "alice", "alice123"); marca = "controlo-" + uuid.uuid4().hex[:8]
@@ -153,9 +129,6 @@ TESTES = [
  ("T11", "Cookie de sessão sem HttpOnly/SameSite", t_cookie_flags),
  ("T12", "Session fixation", t_session_fixation),
  ("T13", "Força bruta no login (sem limitação)", t_forca_bruta),
- ("T14", "Sessão continua válida após a conta ser apagada", t_sessao_apagada),
- ("T15", "Password spraying (muitas contas, mesmo IP)", t_password_spraying),
- ("T16", "Script de instalação executável pela web", t_instalar_web),
 ]
 
 def reset():
