@@ -1,9 +1,17 @@
 <?php require 'config.php';
+// Três limites na mesma janela de tempo:
+//  - utilizador + IP: força bruta clássica contra uma conta;
+//  - só IP: password spraying (poucas palavras-passe contra muitas contas);
+//  - só utilizador: ataque distribuído por vários IPs contra uma conta.
+// (O limite por utilizador permite a um atacante bloquear temporariamente uma conta alheia;
+//  por isso é mais alto que o de utilizador + IP e expira ao fim da janela.)
 function bloqueado($db, $u, $ip) {
   $j = JANELA_MINUTOS;
-  $st = $db->prepare("SELECT COUNT(*) FROM historico_acessos WHERE username=? AND ip=? AND sucesso=0 AND criado_em > (NOW() - INTERVAL $j MINUTE)");
-  $st->bind_param('ss', $u, $ip); $st->execute(); $st->bind_result($n); $st->fetch(); $st->close();
-  return $n >= MAX_TENTATIVAS;
+  $st = $db->prepare("SELECT
+      SUM(username=? AND ip=?), SUM(ip=?), SUM(username=?)
+    FROM historico_acessos WHERE sucesso=0 AND criado_em > (NOW() - INTERVAL $j MINUTE)");
+  $st->bind_param('ssss', $u, $ip, $ip, $u); $st->execute(); $st->bind_result($user_ip, $so_ip, $so_user); $st->fetch(); $st->close();
+  return (int)$user_ip >= MAX_TENTATIVAS || (int)$so_ip >= MAX_TENTATIVAS_IP || (int)$so_user >= MAX_TENTATIVAS_USER;
 }
 function regista($db, $u, $ip, $ok) {
   $st = $db->prepare("INSERT INTO historico_acessos (username,ip,sucesso) VALUES (?,?,?)");
@@ -19,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $st->bind_param('s', $u); $st->execute();
     $row = $st->get_result()->fetch_assoc();
     // verifica sempre um hash para não revelar (por tempo) se o utilizador existe
-    $hash = $row['password'] ?? '$2y$10$usesomesillystringforsaleeOdUvhHsLXXXXXXXXXXXXXXXXXXXXXX';
+    $hash = $row['password'] ?? '$2y$10$WQGhxCxthCSZgUK7uwj1T.y.pf7syGZctFQNmzSOf1nwXjEXQbutK';  // hash bcrypt válido de um valor aleatório
     if (password_verify($p, $hash) && $row) {
       session_regenerate_id(true);                            // previne session fixation
       $_SESSION['user'] = ['id' => (int)$row['id'], 'username' => $row['username'], 'perfil' => $row['perfil']];

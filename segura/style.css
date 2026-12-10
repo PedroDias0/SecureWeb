@@ -7,3 +7,4 @@ form label{display:block;margin:8px 0}input{padding:6px}button{padding:7px 14px;
 table{border-collapse:collapse;width:100%}th{background:#15243f;color:#fff}td,th{padding:6px 10px;border-bottom:1px solid #ddd;text-align:left}
 .ok{color:#1b7f4b}.erro{color:#b3261e}.msg{background:#fff;padding:8px;margin:6px 0;border-left:4px solid #1a5f9e}
 form.inline{display:inline}
+nav form.inline{margin:0}button.link{background:none;padding:0;color:#fff;font:inherit;cursor:pointer}
