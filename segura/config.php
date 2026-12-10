@@ -47,13 +47,14 @@ function ip_cliente() { return $_SERVER['REMOTE_ADDR'] ?? ''; }
 
 function topo($titulo) {
   $u = user_atual();
-  echo "<!DOCTYPE html><html lang='pt'><head><meta charset='utf-8'><title>" . e($titulo) . " - SecureWeb</title><link rel='stylesheet' href='style.css'></head><body>";
-  echo "<div class='aviso seguro'>Versão segura</div><nav><a href='index.php'>Início</a>";
+  echo "<!DOCTYPE html><html lang='pt'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta name='theme-color' content='#f4f8f6'><title>" . e($titulo) . " - SecureWeb</title><link rel='stylesheet' href='style.css'></head><body>";
+  echo "<div class='aviso seguro'>SecureWeb · Ambiente protegido</div><nav aria-label='Navegação principal'><a href='index.php'>Início</a>";
   if ($u) {
     echo "<a href='perfil.php'>Área pessoal</a><a href='mural.php'>Mural</a><a href='pesquisa.php'>Pesquisa</a>";
     if ($u['perfil'] === 'admin') echo "<a href='admin.php'>Admin</a>";
     echo "<a href='logout.php'>Sair (" . e($u['username']) . ")</a>";
   } else echo "<a href='login.php'>Login</a><a href='registo.php'>Registo</a>";
-  echo "</nav><main><h1>" . e($titulo) . "</h1>";
+  echo "</nav><main>";
+  if ($titulo !== '') echo "<h1>" . e($titulo) . "</h1>";
 }
-function fundo() { echo "</main></body></html>"; }
+function fundo() { echo "</main><footer>SecureWeb <span aria-hidden='true'>·</span> Segurança e privacidade em primeiro lugar</footer></body></html>"; }
