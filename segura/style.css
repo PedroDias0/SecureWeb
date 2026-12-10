@@ -70,3 +70,13 @@ footer { padding: 0 20px 30px; color: var(--muted); text-align: center; font-siz
   td, th { padding: 11px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Botão "Sair": o logout é um formulário POST com token CSRF, por isso é um <button> e não um <a>.
+   Fica com o mesmo aspeto dos links da navegação e encostado à direita. */
+nav form.inline { margin: 0 0 0 auto; }
+nav button.link { min-height: 40px; padding: 8px 13px; border-radius: 9px; background: none; color: #405466; font-size: .92rem; font-weight: 600; transform: none; }
+nav button.link:hover, nav button.link:focus-visible { background: var(--mint); color: var(--brand-dark); transform: none; }
+@media (max-width: 680px) {
+  nav form.inline { margin-left: 0; }
+  nav button.link { min-height: 36px; padding: 7px 9px; font-size: .82rem; }
+}
