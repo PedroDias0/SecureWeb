@@ -1,0 +1,16 @@
+ID   Teste                                                      Vulnerável   Segura    
+T01  SQL Injection no login (admin'-- )                         VULNERÁVEL   PROTEGIDO 
+T02  SQL Injection UNION na pesquisa (extração de hashes)       VULNERÁVEL   PROTEGIDO 
+T03  XSS armazenado no mural                                    VULNERÁVEL   PROTEGIDO 
+T04  XSS refletido na pesquisa                                  VULNERÁVEL   PROTEGIDO 
+T05  IDOR: ler perfil de outro utilizador (?id=1)               VULNERÁVEL   PROTEGIDO 
+T06  Controlo de acessos: utilizador normal no painel admin     VULNERÁVEL   PROTEGIDO 
+T07  Escalada de privilégios no registo (perfil=admin)          VULNERÁVEL   PROTEGIDO 
+T08  CSRF: alterar bio sem token                                VULNERÁVEL   PROTEGIDO 
+T09  Exposição de erros SQL ao utilizador                       VULNERÁVEL   PROTEGIDO 
+T10  Palavras-passe com hash fraco (MD5 sem salt)               VULNERÁVEL   PROTEGIDO 
+T11  Cookie de sessão sem HttpOnly/SameSite                     VULNERÁVEL   PROTEGIDO 
+T12  Session fixation                                           VULNERÁVEL   PROTEGIDO 
+T13  Força bruta no login (sem limitação)                       VULNERÁVEL   PROTEGIDO 
+
+Resultado esperado (todas exploráveis na vulnerável, nenhuma na segura): OK

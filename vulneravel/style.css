@@ -1,0 +1,8 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#15243f}
+.aviso{background:#b3261e;color:#fff;text-align:center;padding:6px;font-weight:600}
+.aviso.seguro{background:#1b7f4b}
+nav{background:#15243f;padding:10px 20px}nav a{color:#fff;margin-right:16px;text-decoration:none}
+main{max-width:900px;margin:20px auto;padding:0 16px}h1{color:#1a5f9e}
+form label{display:block;margin:8px 0}input{padding:6px}button{padding:7px 14px;background:#1a5f9e;color:#fff;border:0;border-radius:4px;cursor:pointer}
+table{border-collapse:collapse;width:100%}th{background:#15243f;color:#fff}td,th{padding:6px 10px;border-bottom:1px solid #ddd;text-align:left}
+.ok{color:#1b7f4b}.erro{color:#b3261e}.msg{background:#fff;padding:8px;margin:6px 0;border-left:4px solid #1a5f9e}
