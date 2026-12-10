@@ -1,16 +1,20 @@
-ID   Teste                                                      Vulner√°vel   Segura    
-T01  SQL Injection no login (admin'-- )                         VULNER√ÅVEL   PROTEGIDO 
-T02  SQL Injection UNION na pesquisa (extra√ß√£o de hashes)       VULNER√ÅVEL   PROTEGIDO 
-T03  XSS armazenado no mural                                    VULNER√ÅVEL   PROTEGIDO 
-T04  XSS refletido na pesquisa                                  VULNER√ÅVEL   PROTEGIDO 
-T05  IDOR: ler perfil de outro utilizador (?id=1)               VULNER√ÅVEL   PROTEGIDO 
-T06  Controlo de acessos: utilizador normal no painel admin     VULNER√ÅVEL   PROTEGIDO 
-T07  Escalada de privil√©gios no registo (perfil=admin)          VULNER√ÅVEL   PROTEGIDO 
-T08  CSRF: alterar bio sem token                                VULNER√ÅVEL   PROTEGIDO 
-T09  Exposi√ß√£o de erros SQL ao utilizador                       VULNER√ÅVEL   PROTEGIDO 
-T10  Palavras-passe com hash fraco (MD5 sem salt)               VULNER√ÅVEL   PROTEGIDO 
-T11  Cookie de sess√£o sem HttpOnly/SameSite                     VULNER√ÅVEL   PROTEGIDO 
-T12  Session fixation                                           VULNER√ÅVEL   PROTEGIDO 
-T13  For√ßa bruta no login (sem limita√ß√£o)                       VULNER√ÅVEL   PROTEGIDO 
+ID   Teste                                                      Vulner·vel   Segura    
+T00  Controlo: login e publicaÁ„o legÌtimos                     FUNCIONA     FUNCIONA  
+T01  SQL Injection no login (admin'-- )                         VULNER¡VEL   PROTEGIDO 
+T02  SQL Injection UNION na pesquisa (extraÁ„o de hashes)       VULNER¡VEL   PROTEGIDO 
+T03  XSS armazenado no mural                                    VULNER¡VEL   PROTEGIDO 
+T04  XSS refletido na pesquisa                                  VULNER¡VEL   PROTEGIDO 
+T05  IDOR: ler perfil de outro utilizador (?id=1)               VULNER¡VEL   PROTEGIDO 
+T06  Controlo de acessos: utilizador normal no painel admin     VULNER¡VEL   PROTEGIDO 
+T07  Escalada de privilÈgios no registo (perfil=admin)          VULNER¡VEL   PROTEGIDO 
+T08  CSRF: alterar bio sem token                                VULNER¡VEL   PROTEGIDO 
+T09  ExposiÁ„o de erros SQL ao utilizador                       VULNER¡VEL   PROTEGIDO 
+T10  Palavras-passe com hash fraco (MD5 sem salt)               VULNER¡VEL   PROTEGIDO 
+T11  Cookie de sess„o sem HttpOnly/SameSite                     VULNER¡VEL   PROTEGIDO 
+T12  Session fixation                                           VULNER¡VEL   PROTEGIDO 
+T13  ForÁa bruta no login (sem limitaÁ„o)                       VULNER¡VEL   PROTEGIDO 
+T14  Sess„o continua v·lida apÛs a conta ser apagada            VULNER¡VEL   PROTEGIDO 
+T15  Password spraying (muitas contas, mesmo IP)                VULNER¡VEL   PROTEGIDO 
+T16  Script de instalaÁ„o execut·vel pela web                   VULNER¡VEL   PROTEGIDO 
 
-Resultado esperado (todas explor√°veis na vulner√°vel, nenhuma na segura): OK
+Resultado esperado (todas explor·veis na vulner·vel, nenhuma na segura): OK
